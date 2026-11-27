@@ -7,7 +7,7 @@
 // v2.1.2
 
 
-screw_resolution = 0.2;  // in mm
+default_screw_resolution = 0.2;  // in mm
 
 
 // Provides standard metric thread pitches.
@@ -240,6 +240,7 @@ module ScrewThread(outer_diam, height, pitch=0, tooth_angle=30, tolerance=0.4, t
 
   outer_diam_cor = outer_diam + 0.25*tolerance; // Plastic shrinkage correction
   inner_diam = outer_diam - tooth_height/tan(tooth_angle);
+  echo("Actual OD: ",  outer_diam_cor, ", ID: ", inner_diam);
   or = (outer_diam_cor < screw_resolution) ?
     screw_resolution/2 : outer_diam_cor / 2;
   ir = (inner_diam < screw_resolution) ? screw_resolution/2 : inner_diam / 2;
